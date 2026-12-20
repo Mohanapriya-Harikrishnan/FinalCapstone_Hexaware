@@ -1,0 +1,7 @@
+target/
+invoices.csv
+.idea/
+*.iml
+# real database password lives here, keep it out of GitHub
+src/main/resources/db.properties
+src/test/resources/db-test.properties

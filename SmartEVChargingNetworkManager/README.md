@@ -34,25 +34,39 @@ Built for the Hexaware capstone (Java track): **Java 21, MySQL 8, JDBC, Maven, J
 ## Project structure
 
 ```
-src/main/java/com/evcharging/
-  ai/         EV Smart Assistant, configurable AI service and in-memory chat context
-  dao/        focused JDBC DAOs and RowMapper
-  service/    functional service contracts and aggregate IEVChargingService
-  service/impl/ service implementations and the EVChargingServiceImpl compatibility facade
-  entity/     data classes (Station, Charger, Driver, Vehicle, Reservation, ChargingSession,
-              Invoice, ConnectorType), enums and report records
-  exception/  EVChargingException (base) and 8 specific exceptions
-  util/       DBPropertyReader, DBConnection, Validator, BillingCalculator, InvoiceCsvWriter
-  main/       MainModule (menus) and ConsoleInput (safe keyboard reading)
-src/test/java/...   JUnit 5 tests
-database/           SQL scripts
-docs/               ER diagram, architecture diagram, mentor preparation notes
+SmartEVChargingNetworkManager/
+  pom.xml
+  README.md
+  database/                 schema, sample data, procedure and report scripts
+  docs/                     ER diagram, architecture diagram and driver journey
+  src/
+    main/
+      java/com/evcharging/
+        main/               console menus and input handling
+        config/             database properties reader and JDBC connection setup
+        entity/             domain data classes, enums and report records
+        dao/                JDBC DAOs and row mapping
+        service/            business service contracts
+          impl/             business rules and service orchestration
+        exception/          base and domain-specific exceptions
+        util/               validation, billing calculation and CSV export
+        ai/                 chatbot and configurable AI integration
+      resources/
+        db.properties.example
+        db.properties       local credentials; ignored by Git
+    test/
+      java/com/evcharging/  unit and MySQL-backed integration tests
+      resources/
+        db-test.properties  local test credentials; ignored by Git
 ```
 
-Services hold validation and business rules; DAOs own SQL and JDBC. `reserveCharger` and `endSession`
+`MainModule` is the presentation layer and depends on the aggregate service interface.
+Services validate input and enforce business rules; DAOs own SQL and JDBC persistence;
+entities represent data passed between those layers. `reserveCharger` and `endSession`
 coordinate their DAOs over the same shared connection and preserve their transaction boundaries.
-`MainModule` depends on the aggregate service interface. The old `com.evcharging.dao` interface and
-implementation names remain as compatibility bridges for existing callers.
+Database configuration and connection creation live in `config`; reusable validation, billing
+calculations and CSV formatting live in `util`. The project uses core Java JDBC and Maven without
+Spring, Hibernate or JPA.
 
 ![Architecture](docs/architecture.png)
 
@@ -67,11 +81,9 @@ information to an external AI provider.
 The assistant uses Java `HttpClient` with an OpenAI-compatible Chat Completions endpoint. Configure
 the provider in the shell before starting the application:
 
-```powershell
-$env:EV_AI_API_KEY = "<your-api-key>"
-$env:EV_AI_API_URL = "https://api.openai.com/v1/chat/completions"
-$env:EV_AI_MODEL = "gpt-4o-mini"
-$env:EV_AI_TIMEOUT_SECONDS = "30"
+$env:EV_AI_API_KEY = ''
+$env:EV_AI_API_URL = ''
+$env:EV_AI_MODEL = 'gemini-3.5-flash-lite'
 mvn compile exec:java
 ```
 
@@ -82,7 +94,7 @@ and response format. The API key is read from the environment and is never writt
 
 ## Database design
 
-Nine tables, third normal form. ER diagram: `docs/er_diagram.png`.
+Nine tables, third normal form. ER diagram: `docs/Er-diagram.png`.
 
 | Table | Purpose |
 |---|---|

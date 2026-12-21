@@ -8,7 +8,7 @@ import com.evcharging.entity.*;
 import com.evcharging.exception.EVChargingException;
 import com.evcharging.service.IEVChargingService;
 import com.evcharging.service.impl.EVChargingServiceImpl;
-import com.evcharging.util.DBConnection;
+import com.evcharging.config.DBConnection;
 import com.evcharging.util.InvoiceCsvWriter;
 
 import java.io.IOException;
@@ -22,7 +22,6 @@ import java.util.Scanner;
 
 /**
  * Menu-driven console application for the Smart EV Charging Network Manager.
- * It only talks to IEVChargingService; SQL lives in the DAO layer and business rules in services.
  */
 public class MainModule {
 
@@ -177,21 +176,21 @@ public class MainModule {
         void run() throws EVChargingException;
     }
 
-    /** One place that handles every error, so a bad input or broken rule never ends the program. */
+
     private void runAction(int choice, MenuAction action) {
         try {
             action.run();
         } catch (EVChargingException e) {
             System.out.println("\n  ! " + e.getMessage());
         } catch (NoSuchElementException e) {
-            throw e; // keyboard closed: let main() exit cleanly
+            throw e; 
         } catch (RuntimeException e) {
             System.out.println("\n  ! Something unexpected went wrong (option " + choice + "): " + e.getMessage());
         }
     }
 
     // ------------------------------------------------------------------
-    // Driver actions (FR2 to FR5)
+    // Driver actions 
     // ------------------------------------------------------------------
 
     private void registerDriver() throws EVChargingException {
@@ -308,7 +307,7 @@ public class MainModule {
     }
 
     // ------------------------------------------------------------------
-    // Operator actions (FR1 and reports)
+    // Operator actions 
     // ------------------------------------------------------------------
 
     private void addStation() throws EVChargingException {

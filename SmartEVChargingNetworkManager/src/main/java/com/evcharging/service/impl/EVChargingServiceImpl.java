@@ -17,7 +17,7 @@ import com.evcharging.service.IEVChargingService;
 import com.evcharging.service.ReportService;
 import com.evcharging.service.ReservationService;
 import com.evcharging.service.StationService;
-import com.evcharging.util.DBConnection;
+import com.evcharging.config.DBConnection;
 
 import java.math.BigDecimal;
 import java.sql.Connection;

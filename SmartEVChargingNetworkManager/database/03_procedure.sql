@@ -1,5 +1,4 @@
--- Stored procedure for report R1. Run after 01_schema.sql (02_sample_data.sql is not needed to create it).
--- Needs DELIMITER because the procedure body itself contains semicolons.
+
 USE ev_charging_db;
 
 DROP PROCEDURE IF EXISTS sp_station_utilisation;
@@ -32,3 +31,13 @@ BEGIN
 END$$
 
 DELIMITER ;
+
+--procedure example demo
+
+USE ev_charging_db;
+
+CALL sp_station_utilisation(
+    '2026-12-01',
+    '2026-12-07'
+);
+

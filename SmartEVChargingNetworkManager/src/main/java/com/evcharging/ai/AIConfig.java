@@ -5,9 +5,10 @@ import java.time.Duration;
 
 public record AIConfig(URI endpoint, String apiKey, String model, Duration timeout) {
 
-    private static final String DEFAULT_ENDPOINT = "https://api.openai.com/v1/chat/completions";
-    private static final String DEFAULT_MODEL = "gpt-4o-mini";
+    private static final String DEFAULT_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
+    private static final String DEFAULT_MODEL = "gemini-3.5-flash-lite";
     private static final long DEFAULT_TIMEOUT_SECONDS = 30;
+   
 
     public AIConfig {
         if (endpoint == null || !endpoint.isAbsolute()

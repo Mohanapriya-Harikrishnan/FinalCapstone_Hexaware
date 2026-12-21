@@ -1,6 +1,5 @@
-# Copy this file to db.properties and fill in your own MySQL username and password.
 db.host=localhost
 db.port=3306
 db.name=ev_charging_db
 db.username=root
-db.password=123456789
+db.password=pw

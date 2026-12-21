@@ -118,3 +118,5 @@ JOIN vehicle v           ON v.vehicle_id      = r.vehicle_id
 JOIN driver d            ON d.driver_id       = v.driver_id
 JOIN charger c           ON c.charger_id      = r.charger_id
 JOIN station s           ON s.station_id      = c.station_id;
+
+select * from driver;

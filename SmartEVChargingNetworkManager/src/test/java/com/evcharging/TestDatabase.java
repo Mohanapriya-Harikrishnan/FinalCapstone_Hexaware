@@ -1,7 +1,7 @@
 package com.evcharging;
 
-import com.evcharging.util.DBConnection;
-import com.evcharging.util.DBPropertyReader;
+import com.evcharging.config.DBConnection;
+import com.evcharging.config.DBPropertyReader;
 
 import java.io.IOException;
 import java.nio.file.Files;
